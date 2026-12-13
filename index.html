@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9ebe3" />
+    <title>Forma — Heart Atlas II</title>
+    <link rel="icon" href="./assets/forma.svg" />
+    <link rel="preload" as="image" href="./assets/heart.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="logo" aria-label="Forma home">
+        <svg viewBox="0 0 48 36">
+          <path
+            d="M15 25C6 25 -1 15 5 7Q12 -1 20 7L25 12M25 12L32 5C40 -2 51 9 43 17L23 32C16 38 8 29 15 22L25 12"
+            stroke-width="2.8"
+          /></svg
+        >Forma
+      </button>
+      <nav aria-label="Heart views">
+        <button id="anatomy" aria-pressed="true">Anatomy</button
+        ><button id="circulation" aria-pressed="false">Blood flow</button
+        ><button id="heartbeat" aria-pressed="false">Heartbeat</button
+        ><button id="interior" aria-pressed="false">Interior</button>
+      </nav>
+      <button
+        id="sound"
+        aria-label="Heartbeat sound and motion"
+        aria-pressed="false"
+      >
+        <svg viewBox="0 0 24 22">
+          <path d="M2 10v3M7 6v10M12 2v18M17 6v10M22 10v3" /></svg
+        ><span>Sound off</span>
+      </button>
+    </header>
+    <main>
+      <div
+        id="stage"
+        tabindex="0"
+        aria-label="Interactive 3D heart. Drag or use arrow keys to rotate, scroll or use plus and minus to zoom, double-click to reset."
+      >
+        <div id="shadow"></div>
+        <div id="object">
+          <img
+            id="heart"
+            src="./assets/heart.png"
+            alt="Ruby glass anatomical heart"
+            draggable="false"
+          />
+        </div>
+        <div id="cutaway" hidden>
+          <img id="finish" src="./assets/inside.png" alt="" hidden />
+
+          <canvas
+            id="stream"
+            width="1122"
+            height="1402"
+            aria-hidden="true"
+          ></canvas>
+        </div>
+        <div id="markers"></div>
+      </div>
+      <section id="intro" aria-live="polite">
+        <div class="eyebrow">01 &nbsp;/&nbsp; HUMAN ANATOMY</div>
+        <h1>The human<br />heart<span>.</span></h1>
+        <div id="legend" hidden>
+          <span>Oxygen-poor</span><span>Oxygen-rich</span>
+        </div>
+        <div id="systems" hidden role="group" aria-label="Heartbeat view">
+          <button id="electric" aria-pressed="true"><svg viewBox="0 0 26 22"><path d="M1 12h6l4-10 4 18 4-12 2 4h4"/></svg>Electrical</button>
+          <button id="muscle" aria-pressed="false">Mechanical</button>
+        </div>
+        <div class="actions">
+          <button class="pill" id="explore">
+            <span>Explore in 3D</span
+            ><svg viewBox="0 0 22 22">
+              <path d="M4 18 18 4M6 4h12v12" />
+            </svg></button
+          ><button class="browse" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><span>All parts</span>
+          </button>
+        </div>
+      </section>
+      <section id="detail" hidden aria-live="polite">
+        <button id="back">
+          <svg viewBox="0 0 22 22"><path d="M19 11H3M10 4l-7 7 7 7" /></svg>Back
+        </button>
+        <div class="eyebrow"></div>
+        <h2></h2>
+        <p></p>
+        <div class="related">
+          <button class="browse" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><span>All parts</span></button
+          ><button id="alternate" hidden></button>
+        </div>
+      </section>
+      <div id="options" hidden>
+        <button aria-label="Zoom out" id="out">−</button
+        ><button aria-label="Zoom in" id="in">+</button>
+        <button id="reset" aria-label="Reset view">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+          </svg>
+        </button>
+      </div>
+    </main>
+    <footer>
+      <div class="controls">
+        <button id="prev" aria-label="Previous">
+          <svg viewBox="0 0 22 22">
+            <path d="M19 11H3M9 5l-6 6 6 6" />
+          </svg></button
+        ><button id="next" aria-label="Next">
+          <svg viewBox="0 0 22 22"><path d="M3 11h16M13 5l6 6-6 6" /></svg>
+        </button>
+        <div
+          class="track"
+          role="progressbar"
+          aria-label="Chapter"
+          aria-valuemin="1"
+          aria-valuemax="4"
+          aria-valuenow="1"
+        >
+          <div></div>
+        </div>
+      </div>
+      <div class="hint">
+        <svg viewBox="0 0 42 22">
+          <path d="M18 5C-4 6 -4 18 21 18S45 6 24 5m3 -2 3 2-3 3" /></svg
+        ><span><span class="drag">Drag to </span>rotate</span>
+      </div>
+      <button id="pause" hidden>Pause flow</button>
+    </footer>
+    <dialog id="atlas" aria-labelledby="atlasTitle">
+      <div class="panel">
+        <div class="dialogHeader">
+          <h3 id="atlasTitle">Heart atlas<span>.</span></h3>
+          <button id="close" aria-label="Close atlas">
+            <svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></svg>
+          </button>
+        </div>
+        <div class="filters">
+          <input
+            type="search"
+            aria-label="Search heart structures"
+            placeholder="Search by name or function"
+            autofocus
+            autocomplete="off"
+          />
+          <select aria-label="Filter by region">
+            <option value="">All regions</option>
+          </select>
+        </div>
+        <div class="summary"><output aria-live="polite"></output>
+          <button id="latest" aria-pressed="false">13 new</button>
+        </div>
+        <div id="results"></div>
+      </div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

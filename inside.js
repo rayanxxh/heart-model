@@ -1,0 +1,98 @@
+// Positions and paths use the cutaway's 1122 x 1402 coordinate system.
+export const parts = [
+  [
+    'Superior vena cava',
+    360,
+    289,
+    0,
+    'Oxygen-poor blood returns from the upper body through this vein. A second vein brings blood from below.',
+  ],
+  [
+    'Right atrium',
+    271,
+    570,
+    0,
+    'This upper chamber receives blood returning from the body and sends it through the tricuspid valve.',
+  ],
+  [
+    'Tricuspid valve',
+    311,
+    761,
+    0,
+    'Three leaflets open to let blood enter the right ventricle. They close as the ventricle contracts.',
+  ],
+  [
+    'Right ventricle',
+    356,
+    974,
+    0,
+    'This chamber contracts to pump oxygen-poor blood toward the lungs.',
+  ],
+  [
+    'Pulmonary valve',
+    480,
+    665,
+    0,
+    'Blood passes through this one-way valve into the pulmonary trunk as the right ventricle contracts.',
+  ],
+  [
+    'Pulmonary artery',
+    758,
+    395,
+    0,
+    'Blood travels to the lungs, where it releases carbon dioxide and picks up oxygen.',
+  ],
+  [
+    'Pulmonary veins',
+    966,
+    507,
+    0,
+    'Freshly oxygenated blood flows back from the lungs through these veins.',
+  ],
+  [
+    'Left atrium',
+    780,
+    572,
+    0,
+    'This chamber receives oxygen-rich blood from the lungs. It empties through the mitral valve.',
+  ],
+  [
+    'Mitral valve',
+    755,
+    721,
+    0,
+    'These two leaflets let blood enter the left ventricle and close to prevent backflow into the atrium.',
+  ],
+  [
+    'Left ventricle',
+    676,
+    983,
+    0,
+    'The thick muscular wall contracts to push oxygen-rich blood through the aortic valve to the body.',
+  ],
+  [
+    'Aortic valve',
+    590,
+    529,
+    0,
+    'The valve opens as blood leaves the left ventricle. It closes to keep blood from flowing back.',
+  ],
+  [
+    'Aorta',
+    672,
+    216,
+    0,
+    'This large artery distributes oxygen-rich blood to the body. Blood then returns through the veins.',
+  ],
+  [
+    'Ventricular septum',
+    516,
+    1098,
+    0,
+    'This muscular wall separates the ventricles, keeping the two streams of blood apart.',
+  ],
+]
+export const paths = [
+  'M368 157 C368 306 320 444 327 515 S228 579 277 691 Q317 771 326 845 C345 982 456 1138 447 970 S485 763 480 668 Q467 537 520 494 C566 473 640 462 672 426 Q720 377 867 392',
+  'M1031 505 C881 507 823 527 773 570 Q724 617 756 737 C781 850 652 1140 619 1038 C568 865 621 690 590 534 S547 181 698 211 Q787 222 851 272',
+]
